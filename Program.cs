@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace G_NET106_MVC_02
 {
     public class Program
@@ -8,6 +10,9 @@ namespace G_NET106_MVC_02
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
